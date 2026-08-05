@@ -1,0 +1,43 @@
+# ===================
+# 通用忽略
+# ===================
+.DS_Store
+*.log
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# ===================
+# 前端 (ai-vue)
+# ===================
+ai-vue/node_modules/
+ai-vue/dist/
+ai-vue/dist-ssr/
+ai-vue/*.local
+
+# ===================
+# 后端 (ai-java) —— 预留
+# ===================
+ai-java/target/
+ai-java/build/
+ai-java/.gradle/
+ai-java/*.jar
+ai-java/*.war
+
+# ===================
+# Java/Maven 通用
+# ===================
+target/
+build/
+.gradle/
+*.class
+*.jar
+*.war
+
+# ===================
+# 环境变量与密钥
+# ===================
+.env
+.env.local
+*.pem
+*.key
