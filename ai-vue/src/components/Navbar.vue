@@ -20,7 +20,7 @@
           <el-avatar :size="32" class="user-avatar">
             <el-icon><UserFilled /></el-icon>
           </el-avatar>
-          <span class="user-name">管理员</span>
+          <span class="user-name">{{ userInfo?.username || '管理员' }}</span>
           <el-icon class="arrow"><ArrowDown /></el-icon>
         </div>
         <template #dropdown>
@@ -46,17 +46,20 @@ import { computed } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { useRouter } from 'vue-router'
 import { useAdminStore } from '@/stores/admin'
+import { useUserStore } from '@/stores/user'
 
 const router = useRouter()
 const adminStore = useAdminStore()
+const userStore = useUserStore()
 
 const isCollapsed = computed(() => adminStore.isCollapsed)
+const userInfo = computed(() => userStore.userInfo)
 
 // 处理下拉菜单点击
 const handleCommand = (command) => {
   switch (command) {
     case 'profile':
-      ElMessage.info('个人中心')
+      router.push('/back/profile')
       break
     case 'settings':
       ElMessage.info('设置')
@@ -72,18 +75,22 @@ const handleCollapse = () => {
 }
 
 // 退出登录
-const handleLogout = () => {
-  ElMessageBox.confirm('确定要退出登录吗？', '提示', {
-    confirmButtonText: '确定',
-    cancelButtonText: '取消',
-    type: 'warning'
-  })
-    .then(() => {
-      localStorage.removeItem('token')
-      ElMessage.success('已退出登录')
-      router.push('/')
+const handleLogout = async () => {
+  try {
+    await ElMessageBox.confirm('确定要退出登录吗？', '提示', {
+      confirmButtonText: '确定',
+      cancelButtonText: '取消',
+      type: 'warning'
     })
-    .catch(() => {})
+    
+    // 调用登出接口
+    await userStore.logoutAction()
+    
+    ElMessage.success('已退出登录')
+    router.push('/auth/login')
+  } catch {
+    // 用户取消或登出失败
+  }
 }
 </script>
 
