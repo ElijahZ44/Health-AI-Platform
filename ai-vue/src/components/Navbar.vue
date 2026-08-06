@@ -1,9 +1,16 @@
 <template>
   <div class="navbar">
     <div class="navbar-left flex-box">
-      <el-button text @click="toggleSidebar">
-        <el-icon size="20"><Expand /></el-icon>
-      </el-button>
+      <div class="collapse-btn" @click="handleCollapse">
+        <svg class="collapse-icon" :class="{ 'is-collapsed': isCollapsed }" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- 左侧侧边栏竖条 -->
+          <rect x="3" y="4" width="3" height="16" rx="1" fill="currentColor"/>
+          <!-- 右侧内容区域 -->
+          <rect x="8" y="4" width="13" height="16" rx="1" fill="currentColor" opacity="0.4"/>
+          <!-- 折叠箭头 -->
+          <path d="M14 12L11 9.5V14.5L14 12Z" fill="#fff"/>
+        </svg>
+      </div>
       <p class="page-title">导航栏</p>
     </div>
 
@@ -35,31 +42,33 @@
 </template>
 
 <script setup>
+import { computed } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { useRouter } from 'vue-router'
+import { useAdminStore } from '@/stores/admin'
 
 const router = useRouter()
+const adminStore = useAdminStore()
 
-// 切换侧边栏（占位实现，后续可接入 store 控制 Sidebar 折叠状态）
-const toggleSidebar = () => {
-  // TODO: 接入 Pinia 控制 collapse
-}
+const isCollapsed = computed(() => adminStore.isCollapsed)
 
 // 处理下拉菜单点击
 const handleCommand = (command) => {
   switch (command) {
     case 'profile':
       ElMessage.info('个人中心')
-      // router.push('/back/profile')
       break
     case 'settings':
       ElMessage.info('设置')
-      // router.push('/back/settings')
       break
     case 'logout':
       handleLogout()
       break
   }
+}
+
+const handleCollapse = () => {
+  adminStore.toggleCollapsed()
 }
 
 // 退出登录
@@ -70,10 +79,8 @@ const handleLogout = () => {
     type: 'warning'
   })
     .then(() => {
-      // 清除登录状态（如 token、用户信息）
       localStorage.removeItem('token')
       ElMessage.success('已退出登录')
-      // 跳转到登录页
       router.push('/')
     })
     .catch(() => {})
@@ -97,14 +104,49 @@ const handleLogout = () => {
 }
 
 .navbar-left {
-  gap: 4px;
+  gap: 12px;
+}
+
+/* 折叠按钮样式 */
+.collapse-btn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #606266;
+  transition: all 0.28s;
+  background-color: #f5f7fa;
+  border: 1px solid #e4e7ed;
+
+  &:hover {
+    color: #303133;
+    background-color: #e6e8eb;
+    border-color: #c0c4cc;
+  }
+
+  &:active {
+    background-color: #dcdfe6;
+  }
+}
+
+.collapse-icon {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s ease;
+
+  &.is-collapsed {
+    transform: rotate(180deg);
+  }
 }
 
 .page-title {
   font-size: 18px;
   font-weight: 600;
   color: #303133;
-  margin: 0 0 0 8px;
+  margin: 0;
 }
 
 .user-info {
