@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/mental_health_assistant?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: 81820893js
+##服务器配置
+server:
+  port: 1236
+
+##JWT配置
+jwt:
+  secret-key: "mental-health-assistant-jwt-secret-key-2026-aes256"
+  expiration: 86400
+  header-name: token
+
+##AI大模型配置
+ai:
+  api-key: "sk-your-api-key-here"
+  api-url: "https://api.openai.com/v1/chat/completions"
+  model: "gpt-3.5-turbo"
+  system-prompt: "你是一位专业、温暖的心理健康助手，名叫小愈。你的职责是：1.倾听用户的烦恼和情绪，给予共情和理解 2.提供基于心理学知识的温和建议，不评判、不说教 3.引导用户进行情绪调节、呼吸放松等练习 4.当察觉用户可能有严重心理问题时，温和建议其寻求专业心理咨询师帮助。注意事项：语气温暖、亲切、有耐心，像朋友一样聊天；回复简洁有重点，避免长篇大论；不开具药物处方，不做临床诊断；如果用户表达自伤倾向，立即建议拨打心理援助热线（如400-161-9995）"
+  timeout: 60
+  max-tokens: 2048
+  temperature: 0.8
